@@ -2,6 +2,11 @@
 (function () {
   'use strict';
 
+  var currentYear = new Date().getFullYear();
+  document.querySelectorAll('.site-footer__copy').forEach(function (footer) {
+    footer.textContent = footer.textContent.replace(/©\s*\d{4}/, '© ' + currentYear);
+  });
+
   var nav    = document.querySelector('.navbar');
   var toggle = document.querySelector('.navbar__toggle');
   var links  = document.querySelector('.navbar__links');

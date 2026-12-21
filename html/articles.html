@@ -3,28 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Artigos & Newsletter | Hirlei Carlos</title>
-  <meta name="description" content="Artigos e newsletter Dev & Versos de Hirlei Carlos. 35 edições sobre desenvolvimento, carreira, PHP, Joomla, HTML, CSS, requisitos, segurança e tecnologia.">
+  <title>Newsletter &amp; Artigos | Hirlei Carlos</title>
+  <meta name="description" content="Newsletter DEV &amp; Versos e artigos de Hirlei Carlos. Edições sobre desenvolvimento, carreira, PHP, Joomla, HTML, CSS, requisitos, segurança e tecnologia.">
 
   <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://hirleicarlos.github.io/html/articles.html">
+  <meta property="og:url" content="https://hirleicarlos.com.br/html/articles.html">
   <meta property="og:site_name" content="Hirlei Carlos">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Artigos & Newsletter | Hirlei Carlos">
-  <meta property="og:description" content="Artigos e newsletter Dev & Versos de Hirlei Carlos: 35 edições sobre desenvolvimento, carreira, PHP, Joomla, HTML, CSS, requisitos e segurança.">
-  <meta property="og:image" content="https://hirleicarlos.github.io/assets/img/social.png">
+  <meta property="og:title" content="Newsletter &amp; Artigos | Hirlei Carlos">
+  <meta property="og:description" content="Newsletter DEV &amp; Versos e artigos de Hirlei Carlos: edições sobre desenvolvimento, carreira, PHP, Joomla, HTML, CSS, requisitos e segurança.">
+  <meta property="og:image" content="https://hirleicarlos.com.br/assets/img/social.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Hirlei Carlos — Artigos & Newsletter Dev & Versos">
+  <meta property="og:image:alt" content="Hirlei Carlos — Newsletter &amp; Artigos | DEV &amp; Versos">
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:url" content="https://hirleicarlos.github.io/html/articles.html">
-  <meta name="twitter:title" content="Artigos & Newsletter | Hirlei Carlos">
-  <meta name="twitter:description" content="Artigos e newsletter Dev & Versos de Hirlei Carlos: 35 edições sobre desenvolvimento, carreira, PHP, Joomla, HTML, CSS, requisitos e segurança.">
-  <meta name="twitter:image" content="https://hirleicarlos.github.io/assets/img/social.png">
-  <meta name="twitter:image:alt" content="Hirlei Carlos — Artigos & Newsletter Dev & Versos">
+  <meta name="twitter:url" content="https://hirleicarlos.com.br/html/articles.html">
+  <meta name="twitter:title" content="Newsletter &amp; Artigos | Hirlei Carlos">
+  <meta name="twitter:description" content="Newsletter DEV &amp; Versos e artigos de Hirlei Carlos: edições sobre desenvolvimento, carreira, PHP, Joomla, HTML, CSS, requisitos e segurança.">
+  <meta name="twitter:image" content="https://hirleicarlos.com.br/assets/img/social.png">
+  <meta name="twitter:image:alt" content="Hirlei Carlos — Newsletter &amp; Artigos | DEV &amp; Versos">
 
   <!-- Favicons -->
   <link rel="icon" href="../assets/img/site/favicon.ico" sizes="any">
@@ -34,7 +34,13 @@
   <!-- Estilos -->
   <link rel="stylesheet" href="../assets/css/variaveis.css">
   <link rel="stylesheet" href="../assets/css/global.css">
-  <link rel="stylesheet" href="../assets/css/articles.css?v=20260901">
+  <link rel="stylesheet" href="../assets/css/articles.css?v=20261221-10">
+  <script>
+    // Aguarda a paginação antes de liberar as capas. Sem o script externo, libera o acervo completo.
+    document.documentElement.classList.add('articles-loading');
+    document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('articles-loading'));
+  </script>
+  <script defer src="../assets/js/articles.js?v=20261221-5"></script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -68,28 +74,19 @@
 <header class="page-hero">
   <div class="wrap">
     <p class="page-hero__eyebrow">Conteúdo</p>
-    <h1 class="page-hero__title">Artigos & Newsletter</h1>
-    <p class="page-hero__sub">Um espaço para reunir artigos, aprendizados e reflexões da newsletter <strong>Dev & Versos</strong> — conectando tecnologia, carreira e experiência prática em 35 edições publicadas com capa.</p>
-</div>
+    <h1 class="page-hero__title">Newsletter &amp; Artigos</h1>
+  </div>
 </header>
 
 <main id="conteudo">
-
-  <!-- NEWSLETTER DESTAQUE -->
-  <section class="section section--white" id="newsletter" aria-labelledby="nl-h">
+  <section id="newsletter" aria-label="Newsletter DEV &amp; Versos">
     <div class="wrap">
-      <div class="section__head">
-        <div><p class="section__eyebrow">Newsletter</p><h2 id="nl-h" class="section__title">Dev & Versos</h2></div>
-      </div>
       <div class="nl-card">
-        <div class="nl-card__img">
-          <img src="../assets/img/artigos/NewsletterDev&Versos_2.png" alt="Capa da newsletter Dev & Versos" loading="lazy">
-        </div>
+        <img class="nl-card__logo" src="../assets/img/artigos/dev-versos-logo-3d.png" alt="Logotipo da DEV &amp; Versos">
         <div>
-          <p class="nl-card__kicker">Newsletter no LinkedIn</p>
-          <h3 class="nl-card__title">Dev & Versos</h3>
-          <p class="nl-card__desc">Um espaço para compartilhar conteúdos reais sobre desenvolvimento, carreira, comunidade, aprendizados, erros, acertos e reflexões que fazem parte da jornada de quem vive tecnologia.</p>
-          <div class="tags nl-card__tags">
+          <p>Esta newsletter é um espaço dedicado ao desenvolvimento de software, à arquitetura de sistemas, à tecnologia e à evolução profissional. Em cada edição, compartilho conhecimentos técnicos, experiências de projetos reais e reflexões sobre os desafios que fazem parte da rotina de quem desenvolve soluções.</p>
+          <p>Mais do que falar sobre código, frameworks e ferramentas, a proposta é explorar as decisões, os erros, os aprendizados e as boas práticas que contribuem para a construção de sistemas melhores e para o amadurecimento profissional de quem trabalha com tecnologia.</p>
+          <div class="tags">
             <span class="tag tag--red">Newsletter</span>
             <span class="tag">Tecnologia</span>
             <span class="tag">Carreira</span>
@@ -102,26 +99,114 @@
     </div>
   </section>
 
-  <!-- ARTIGOS -->
   <section class="section section--alt" id="artigos" aria-labelledby="artigos-h">
     <div class="wrap">
       <div class="section__head">
         <div>
-          <p class="section__eyebrow">Publicações</p>
+          <p class="page-hero__eyebrow">Acervo</p>
           <h2 id="artigos-h" class="section__title">Artigos publicados</h2>
         </div>
+        <div class="article-filters" role="search" aria-label="Artigos publicados" hidden>
+          <label class="article-search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+            </svg>
+            <input type="search" aria-label="Buscar artigos por título ou descrição" placeholder="Buscar artigos...">
+          </label>
+          <label>Ano
+            <select><option value="">Todos</option></select>
+          </label>
+          <button type="button" class="btn" hidden>Limpar filtros</button>
+        </div>
       </div>
+      <p class="article-count" role="status" aria-atomic="true" tabindex="-1" hidden></p>
 
       <div class="articles-grid">
 
-        <article class="art-card art-card--featured">
+        <article class="art-card art-card--featured" data-published="2026-12-14">
           <figure class="art-card__img">
-            <img src="../assets/img/artigos/DEV_&_Versos_35_2026.png" alt="Capa — O PHP morreu? Falhas, correções e desenvolvimento com IA" loading="lazy">
+            <img src="../assets/img/artigos/DEV_&_Versos_39_2026.png" width="1672" height="941" alt="Capa — Laravel além do PHP: PHP, Rust e Go escrevendo a mesma API" loading="lazy">
           </figure>
           <div class="art-card__body">
             <div class="art-card__meta">
-              <span class="art-card__meta-item">Dev &amp; Versos · 35/2026</span>
+              <span class="art-card__meta-item">Edição 39/2026</span>
               <span class="art-card__meta-item art-card__meta-item--new">Mais recente</span>
+            </div>
+            <h3 class="art-card__title">🧭 Laravel além do PHP: PHP, Rust e Go escrevendo a mesma API</h3>
+            <p class="art-card__desc">
+              Uma análise das linguagens, das novas implementações do Laravel e da mesma API em três versões, com exemplos, critérios de escolha e cuidados com o estágio beta.
+            </p>
+            <a class="art-card__link"
+               href="https://pt.linkedin.com/pulse/dev-versos-392026-laravel-al%C3%A9m-do-php-rust-e-go-mesma-hirlei-carlos-nqc6f"
+               target="_blank"
+               rel="noopener">Ler artigo</a>
+          </div>
+        </article>
+
+        <article class="art-card" data-published="2026-12-07">
+          <figure class="art-card__img">
+            <img src="../assets/img/artigos/DEV_&_Versos_38_2026.png" width="1672" height="941" alt="Capa — O sistema que ninguém usa: quando a tecnologia certa resolve o problema errado" loading="lazy">
+          </figure>
+          <div class="art-card__body">
+            <div class="art-card__meta">
+              <span class="art-card__meta-item">Edição 38/2026</span>
+            </div>
+            <h3 class="art-card__title">🏛️ O sistema que ninguém usa: quando a tecnologia certa resolve o problema errado</h3>
+            <p class="art-card__desc">
+              O que projetos de governo e de educação ensinam sobre a distância entre o requisito documentado e a rotina real de quem trabalha.
+            </p>
+            <a class="art-card__link"
+               href="https://pt.linkedin.com/pulse/dev-versos-382026-o-sistema-que-ningu%C3%A9m-usa-quando-pereira-de-ara%C3%BAjo-qb63f"
+               target="_blank"
+               rel="noopener">Ler artigo</a>
+          </div>
+        </article>
+
+        <article class="art-card" data-published="2026-11-30">
+          <figure class="art-card__img">
+            <img src="../assets/img/artigos/DEV_&_Versos_37_2026.png" width="1200" height="630" alt="Capa — Júnior, pleno e sênior: o que realmente separa os níveis" loading="lazy">
+          </figure>
+          <div class="art-card__body">
+            <div class="art-card__meta">
+              <span class="art-card__meta-item">Edição 37/2026</span>
+            </div>
+            <h3 class="art-card__title">🪜 Júnior, pleno e sênior: o que realmente separa os níveis</h3>
+            <p class="art-card__desc">
+              Tempo de casa e repertório contam, mas o artigo propõe observar como cada pessoa atravessa a incerteza com discernimento, responsabilidade e colaboração.
+            </p>
+            <a class="art-card__link"
+               href="https://pt.linkedin.com/pulse/dev-versos-372026-j%C3%BAnior-pleno-e-s%C3%AAnior-o-que-separa-hirlei-carlos-qenuf"
+               target="_blank"
+               rel="noopener">Ler artigo</a>
+          </div>
+        </article>
+
+        <article class="art-card" data-published="2026-11-26">
+          <figure class="art-card__img">
+            <img src="../assets/img/artigos/DEV_&_Versos_36_2026.png" width="1200" height="630" alt="Capa — Git além do commit: branch, conflito, histórico e o repositório remoto" loading="lazy">
+          </figure>
+          <div class="art-card__body">
+            <div class="art-card__meta">
+              <span class="art-card__meta-item">Edição 36/2026</span>
+            </div>
+            <h3 class="art-card__title">🌿 Git além do commit: branch, conflito, histórico e o repositório remoto</h3>
+            <p class="art-card__desc">
+              Do modelo interno até GitHub, GitLab e GitHub Desktop: o que cada comando faz, por que escolher um e não o outro, e como conferir o resultado.
+            </p>
+            <a class="art-card__link"
+               href="https://pt.linkedin.com/pulse/dev-versos-362026-git-al%C3%A9m-do-commit-branch-conflito-hirlei-carlos-hkcnf"
+               target="_blank"
+               rel="noopener">Ler artigo</a>
+          </div>
+        </article>
+
+        <article class="art-card" data-published="2026-11-23">
+          <figure class="art-card__img">
+            <img src="../assets/img/artigos/DEV_&_Versos_35_2026.png" width="1920" height="1080" alt="Capa — O PHP morreu? Falhas, correções e desenvolvimento com IA" loading="lazy">
+          </figure>
+          <div class="art-card__body">
+            <div class="art-card__meta">
+              <span class="art-card__meta-item">Edição 35/2026</span>
             </div>
             <h3 class="art-card__title">🐘 O PHP morreu? Falhas, correções e desenvolvimento com IA</h3>
             <p class="art-card__desc">
@@ -134,13 +219,13 @@
           </div>
         </article>
 
-        <article class="art-card">
+        <article class="art-card" data-published="2026-11-18">
           <figure class="art-card__img">
-            <img src="../assets/img/artigos/DEV_&_Versos_34_2026.png" alt="Capa — Hardening: o mínimo que todo site precisa antes de ir ao ar" loading="lazy">
+            <img src="../assets/img/artigos/DEV_&_Versos_34_2026.png" width="1920" height="1080" alt="Capa — Hardening: o mínimo que todo site precisa antes de ir ao ar" loading="lazy">
           </figure>
           <div class="art-card__body">
             <div class="art-card__meta">
-              <span class="art-card__meta-item">Dev &amp; Versos · 34/2026</span>
+              <span class="art-card__meta-item">Edição 34/2026</span>
             </div>
             <h3 class="art-card__title">🔒 Hardening: o mínimo que todo site precisa antes de ir ao ar</h3>
             <p class="art-card__desc">
@@ -153,13 +238,13 @@
           </div>
         </article>
 
-        <article class="art-card">
+        <article class="art-card" data-published="2026-08-10">
           <figure class="art-card__img">
-            <img src="../assets/img/artigos/DEV_&_Versos_33_2026.png" alt="Capa — Antes do código: como transformar um pedido em requisito" loading="lazy">
+            <img src="../assets/img/artigos/DEV_&_Versos_33_2026.png" width="1672" height="941" alt="Capa — Antes do código: como transformar um pedido em requisito" loading="lazy">
           </figure>
           <div class="art-card__body">
             <div class="art-card__meta">
-              <span class="art-card__meta-item">Dev &amp; Versos · 33/2026</span>
+              <span class="art-card__meta-item">Edição 33/2026</span>
             </div>
             <h3 class="art-card__title">📋 Antes do código: como transformar um pedido em requisito</h3>
             <p class="art-card__desc">
@@ -172,13 +257,13 @@
           </div>
         </article>
 
-        <article class="art-card">
+        <article class="art-card" data-published="2026-08-09">
           <figure class="art-card__img">
-            <img src="../assets/img/artigos/DEV_&_Versos_32_2026.png" alt="Capa — CSS que obedece: cascata, especificidade e herança" loading="lazy">
+            <img src="../assets/img/artigos/DEV_&_Versos_32_2026.png" width="1672" height="941" alt="Capa — CSS que obedece: cascata, especificidade e herança" loading="lazy">
           </figure>
           <div class="art-card__body">
             <div class="art-card__meta">
-              <span class="art-card__meta-item">Dev &amp; Versos · 32/2026</span>
+              <span class="art-card__meta-item">Edição 32/2026</span>
             </div>
             <h3 class="art-card__title">🎨 CSS que obedece: cascata, especificidade e herança</h3>
             <p class="art-card__desc">
@@ -191,13 +276,13 @@
           </div>
         </article>
 
-        <article class="art-card">
+        <article class="art-card" data-published="2026-08-08">
           <figure class="art-card__img">
-            <img src="../assets/img/artigos/DEV_&_Versos_31_2026.png" alt="Capa — Não é o CMS: o que as CVEs de 2026 no Joomla e no WordPress realmente ensinam" loading="lazy">
+            <img src="../assets/img/artigos/DEV_&_Versos_31_2026.png" width="1672" height="941" alt="Capa — Não é o CMS: o que as CVEs de 2026 no Joomla e no WordPress realmente ensinam" loading="lazy">
           </figure>
           <div class="art-card__body">
             <div class="art-card__meta">
-              <span class="art-card__meta-item">Dev &amp; Versos · 31/2026</span>
+              <span class="art-card__meta-item">Edição 31/2026</span>
             </div>
             <h3 class="art-card__title">🛡️ Não é o CMS: o que as CVEs de 2026 realmente ensinam</h3>
             <p class="art-card__desc">
@@ -210,13 +295,13 @@
           </div>
         </article>
 
-        <article class="art-card">
+        <article class="art-card" data-published="2026-08-07">
           <figure class="art-card__img">
-            <img src="../assets/img/artigos/DEV_&_Versos_30_2026.png" alt="Capa — HTML completo: o mapa final da série" loading="lazy">
+            <img src="../assets/img/artigos/DEV_&_Versos_30_2026.png" width="1672" height="941" alt="Capa — HTML completo: o mapa final da série" loading="lazy">
           </figure>
           <div class="art-card__body">
             <div class="art-card__meta">
-              <span class="art-card__meta-item">Dev &amp; Versos · 30/2026</span>
+              <span class="art-card__meta-item">Edição 30/2026</span>
             </div>
             <h3 class="art-card__title">🗺️ HTML completo: o mapa final da série</h3>
             <p class="art-card__desc">
@@ -229,13 +314,13 @@
           </div>
         </article>
 
-        <article class="art-card">
+        <article class="art-card" data-published="2026-08-06">
           <figure class="art-card__img">
-            <img src="../assets/img/artigos/DEV_&_Versos_29_2026.png" alt="Capa — HTML seguro, conectado e legível por máquinas" loading="lazy">
+            <img src="../assets/img/artigos/DEV_&_Versos_29_2026.png" width="1672" height="941" alt="Capa — HTML seguro, conectado e legível por máquinas" loading="lazy">
           </figure>
           <div class="art-card__body">
             <div class="art-card__meta">
-              <span class="art-card__meta-item">Dev &amp; Versos · 29/2026</span>
+              <span class="art-card__meta-item">Edição 29/2026</span>
             </div>
             <h3 class="art-card__title">🔗 HTML seguro, conectado e legível por máquinas</h3>
             <p class="art-card__desc">
@@ -248,13 +333,13 @@
           </div>
         </article>
 
-        <article class="art-card">
+        <article class="art-card" data-published="2026-08-05">
           <figure class="art-card__img">
-            <img src="../assets/img/artigos/DEV_&_Versos_28_2026.png" alt="Capa — Imagem, mídia e performance: o HTML que carrega leve" loading="lazy">
+            <img src="../assets/img/artigos/DEV_&_Versos_28_2026.png" width="1672" height="941" alt="Capa — Imagem, mídia e performance: o HTML que carrega leve" loading="lazy">
           </figure>
           <div class="art-card__body">
             <div class="art-card__meta">
-              <span class="art-card__meta-item">Dev &amp; Versos · 28/2026</span>
+              <span class="art-card__meta-item">Edição 28/2026</span>
             </div>
             <h3 class="art-card__title">🖼️ Imagem, mídia e performance: o HTML que carrega leve</h3>
             <p class="art-card__desc">
@@ -267,13 +352,13 @@
           </div>
         </article>
 
-        <article class="art-card">
+        <article class="art-card" data-published="2026-08-04">
           <figure class="art-card__img">
-            <img src="../assets/img/artigos/DEV_&_Versos_27_2026.png" alt="Capa — HTML que reage: interação, atributos e estados nativos" loading="lazy">
+            <img src="../assets/img/artigos/DEV_&_Versos_27_2026.png" width="1672" height="941" alt="Capa — HTML que reage: interação, atributos e estados nativos" loading="lazy">
           </figure>
           <div class="art-card__body">
             <div class="art-card__meta">
-              <span class="art-card__meta-item">Dev &amp; Versos · 27/2026</span>
+              <span class="art-card__meta-item">Edição 27/2026</span>
             </div>
             <h3 class="art-card__title">🎛️ HTML que reage: interação, atributos e estados nativos</h3>
             <p class="art-card__desc">
@@ -286,13 +371,13 @@
           </div>
         </article>
 
-        <article class="art-card">
+        <article class="art-card" data-published="2026-07-31">
           <figure class="art-card__img">
-            <img src="../assets/img/artigos/DEV_&_Versos_26_2026.png" alt="Capa — HC Image Optimizer: automatizando WebP no Joomla 5 e Joomla 6" loading="lazy">
+            <img src="../assets/img/artigos/DEV_&_Versos_26_2026.png" width="1672" height="941" alt="Capa — HC Image Optimizer: automatizando WebP no Joomla 5 e Joomla 6" loading="lazy">
           </figure>
           <div class="art-card__body">
             <div class="art-card__meta">
-              <span class="art-card__meta-item">Dev &amp; Versos · 26/2026</span>
+              <span class="art-card__meta-item">Edição 26/2026</span>
             </div>
             <h3 class="art-card__title">🖼️ HC Image Optimizer: automatizando WebP no Joomla 5 e Joomla 6</h3>
             <p class="art-card__desc">
@@ -305,13 +390,13 @@
           </div>
         </article>
 
-        <article class="art-card">
+        <article class="art-card" data-published="2026-07-10">
           <figure class="art-card__img">
-            <img src="../assets/img/artigos/DEV_&_Versos_25_2026.png" alt="Capa — Canvas, SVG e mídia: quando o HTML ganha imagem, som e movimento" loading="lazy">
+            <img src="../assets/img/artigos/DEV_&_Versos_25_2026.png" width="1672" height="941" alt="Capa — Canvas, SVG e mídia: quando o HTML ganha imagem, som e movimento" loading="lazy">
           </figure>
           <div class="art-card__body">
             <div class="art-card__meta">
-              <span class="art-card__meta-item">Dev &amp; Versos · 25/2026</span>
+              <span class="art-card__meta-item">Edição 25/2026</span>
             </div>
             <h3 class="art-card__title">🎬 Canvas, SVG e mídia: quando o HTML ganha imagem, som e movimento</h3>
             <p class="art-card__desc">
@@ -324,13 +409,13 @@
           </div>
         </article>
 
-        <article class="art-card">
+        <article class="art-card" data-published="2026-07-08">
           <figure class="art-card__img">
-            <img src="../assets/img/artigos/DEV_&_Versos_24_2026.png" alt="Capa — Formulários HTML: onde a página escuta o usuário" loading="lazy">
+            <img src="../assets/img/artigos/DEV_&_Versos_24_2026.png" width="1672" height="941" alt="Capa — Formulários HTML: onde a página escuta o usuário" loading="lazy">
           </figure>
           <div class="art-card__body">
             <div class="art-card__meta">
-              <span class="art-card__meta-item">Dev &amp; Versos · 24/2026</span>
+              <span class="art-card__meta-item">Edição 24/2026</span>
             </div>
             <h3 class="art-card__title">📝 Formulários HTML: onde a página escuta o usuário</h3>
             <p class="art-card__desc">
@@ -345,11 +430,11 @@
 
         <article class="art-card">
           <figure class="art-card__img">
-            <img src="../assets/img/artigos/DEV_&_Versos_23_2026.png" alt="Capa — Semântica, sintaxe e caracteres: HTML que fala certo" loading="lazy">
+            <img src="../assets/img/artigos/DEV_&_Versos_23_2026.png" width="1672" height="941" alt="Capa — Semântica, sintaxe e caracteres: HTML que fala certo" loading="lazy">
           </figure>
           <div class="art-card__body">
             <div class="art-card__meta">
-              <span class="art-card__meta-item">Dev &amp; Versos · 23/2026</span>
+              <span class="art-card__meta-item">Edição 23/2026</span>
             </div>
             <h3 class="art-card__title">🧭 Semântica, sintaxe e caracteres: HTML que fala certo</h3>
             <p class="art-card__desc">
@@ -364,11 +449,11 @@
 
         <article class="art-card">
           <figure class="art-card__img">
-            <img src="../assets/img/artigos/DEV_&_Versos_22_2026.png" alt="Capa — Head, layout, responsividade e código: o HTML que sustenta a página" loading="lazy">
+            <img src="../assets/img/artigos/DEV_&_Versos_22_2026.png" width="1672" height="941" alt="Capa — Head, layout, responsividade e código: o HTML que sustenta a página" loading="lazy">
           </figure>
           <div class="art-card__body">
             <div class="art-card__meta">
-              <span class="art-card__meta-item">Dev &amp; Versos · 22/2026</span>
+              <span class="art-card__meta-item">Edição 22/2026</span>
             </div>
             <h3 class="art-card__title">🧠 Head, layout, responsividade e código: o HTML que sustenta a página</h3>
             <p class="art-card__desc">
@@ -381,13 +466,13 @@
           </div>
         </article>
 
-        <article class="art-card">
+        <article class="art-card" data-published="2026-06-24">
           <figure class="art-card__img">
-            <img src="../assets/img/artigos/DEV_&_Versos_21_2026.png" alt="Capa — Botões, iframes, scripts e caminhos: quando o HTML começa a agir" loading="lazy">
+            <img src="../assets/img/artigos/DEV_&_Versos_21_2026.png" width="1672" height="941" alt="Capa — Botões, iframes, scripts e caminhos: quando o HTML começa a agir" loading="lazy">
           </figure>
           <div class="art-card__body">
             <div class="art-card__meta">
-              <span class="art-card__meta-item">Dev &amp; Versos · 21/2026</span>
+              <span class="art-card__meta-item">Edição 21/2026</span>
             </div>
             <h3 class="art-card__title">🕹️ Botões, iframes, scripts e caminhos: quando o HTML começa a agir</h3>
             <p class="art-card__desc">
@@ -400,13 +485,13 @@
           </div>
         </article>
 
-        <article class="art-card">
+        <article class="art-card" data-published="2026-06-22">
           <figure class="art-card__img">
-            <img src="../assets/img/artigos/DEV_&_Versos_20_2026.png" alt="Capa — O ambiente de desenvolvimento moderno" loading="lazy">
+            <img src="../assets/img/artigos/DEV_&_Versos_20_2026.png" width="1672" height="941" alt="Capa — O ambiente de desenvolvimento moderno" loading="lazy">
           </figure>
           <div class="art-card__body">
             <div class="art-card__meta">
-              <span class="art-card__meta-item">Dev &amp; Versos · 20/2026</span>
+              <span class="art-card__meta-item">Edição 20/2026</span>
             </div>
             <h3 class="art-card__title">🧰 O ambiente de desenvolvimento moderno</h3>
             <p class="art-card__desc">
@@ -419,13 +504,13 @@
           </div>
         </article>
 
-        <article class="art-card">
+        <article class="art-card" data-published="2026-06-19">
           <figure class="art-card__img">
-            <img src="../assets/img/artigos/DEV_&_Versos_19_2026.png" alt="Capa — Div, class e id: a diferença entre agrupar, reutilizar e identificar" loading="lazy">
+            <img src="../assets/img/artigos/DEV_&_Versos_19_2026.png" width="1672" height="941" alt="Capa — Div, class e id: a diferença entre agrupar, reutilizar e identificar" loading="lazy">
           </figure>
           <div class="art-card__body">
             <div class="art-card__meta">
-              <span class="art-card__meta-item">Dev &amp; Versos · 19/2026</span>
+              <span class="art-card__meta-item">Edição 19/2026</span>
             </div>
             <h3 class="art-card__title">Div, class e id: a diferença entre agrupar, reutilizar e identificar</h3>
             <p class="art-card__desc">
@@ -438,13 +523,13 @@
           </div>
         </article>
 
-        <article class="art-card">
+        <article class="art-card" data-published="2026-06-17">
           <figure class="art-card__img">
-            <img src="../assets/img/artigos/DEV_&_Versos_18_2026.png" alt="Capa — Listas e blocos HTML: quando a página precisa de ordem" loading="lazy">
+            <img src="../assets/img/artigos/DEV_&_Versos_18_2026.png" width="1672" height="941" alt="Capa — Listas e blocos HTML: quando a página precisa de ordem" loading="lazy">
           </figure>
           <div class="art-card__body">
             <div class="art-card__meta">
-              <span class="art-card__meta-item">Dev &amp; Versos · 18/2026</span>
+              <span class="art-card__meta-item">Edição 18/2026</span>
             </div>
             <h3 class="art-card__title">Listas e blocos HTML: quando a página precisa de ordem</h3>
             <p class="art-card__desc">
@@ -459,11 +544,11 @@
 
         <article class="art-card">
           <figure class="art-card__img">
-            <img src="../assets/img/artigos/DEV_&_Versos_17_2026.png" alt="Capa — Tabelas HTML: estrutura, atributos e acessibilidade" loading="lazy">
+            <img src="../assets/img/artigos/DEV_&_Versos_17_2026.png" width="1672" height="941" alt="Capa — Tabelas HTML: estrutura, atributos e acessibilidade" loading="lazy">
           </figure>
           <div class="art-card__body">
             <div class="art-card__meta">
-              <span class="art-card__meta-item">Dev &amp; Versos · 17/2026</span>
+              <span class="art-card__meta-item">Edição 17/2026</span>
             </div>
             <h3 class="art-card__title">📊 Tabelas HTML: estrutura, atributos e acessibilidade</h3>
             <p class="art-card__desc">
@@ -476,13 +561,13 @@
           </div>
         </article>
 
-        <article class="art-card">
+        <article class="art-card" data-published="2026-06-12">
           <figure class="art-card__img">
-            <img src="../assets/img/artigos/DEV_&_Versos_16_2026.png" alt="Capa — HC Carlix: documento de apresentação e passo a passo do template Joomla 6" loading="lazy">
+            <img src="../assets/img/artigos/DEV_&_Versos_16_2026.png" width="1672" height="941" alt="Capa — HC Carlix: documento de apresentação e passo a passo do template Joomla 6" loading="lazy">
           </figure>
           <div class="art-card__body">
             <div class="art-card__meta">
-              <span class="art-card__meta-item">Dev &amp; Versos · 16/2026</span>
+              <span class="art-card__meta-item">Edição 16/2026</span>
             </div>
             <h3 class="art-card__title">🧱 HC Carlix: documento de apresentação e passo a passo do template Joomla 6</h3>
             <p class="art-card__desc">
@@ -495,13 +580,13 @@
           </div>
         </article>
 
-        <article class="art-card">
+        <article class="art-card" data-published="2026-06-10">
           <figure class="art-card__img">
-            <img src="../assets/img/artigos/DEV_&_Versos_15_2026.png" alt="Capa — E-commerce em 2026: 5 plataformas para vender online com estratégia" loading="lazy">
+            <img src="../assets/img/artigos/DEV_&_Versos_15_2026.png" width="1672" height="941" alt="Capa — E-commerce em 2026: 5 plataformas para vender online com estratégia" loading="lazy">
           </figure>
           <div class="art-card__body">
             <div class="art-card__meta">
-              <span class="art-card__meta-item">Dev &amp; Versos · 15/2026</span>
+              <span class="art-card__meta-item">Edição 15/2026</span>
             </div>
             <h3 class="art-card__title">🛒 E-commerce em 2026: 5 plataformas para vender online com estratégia</h3>
             <p class="art-card__desc">
@@ -514,13 +599,13 @@
           </div>
         </article>
 
-        <article class="art-card">
+        <article class="art-card" data-published="2026-06-08">
           <figure class="art-card__img">
-            <img src="../assets/img/artigos/DEV_&_Versos_14_2026.png" alt="Capa — Moodle 5.2: o LMS para ensinar com método, escala e evidência" loading="lazy">
+            <img src="../assets/img/artigos/DEV_&_Versos_14_2026.png" width="1672" height="941" alt="Capa — Moodle 5.2: o LMS para ensinar com método, escala e evidência" loading="lazy">
           </figure>
           <div class="art-card__body">
             <div class="art-card__meta">
-              <span class="art-card__meta-item">Dev &amp; Versos · 14/2026</span>
+              <span class="art-card__meta-item">Edição 14/2026</span>
             </div>
             <h3 class="art-card__title">🎓 Moodle 5.2: o LMS para ensinar com método, escala e evidência</h3>
             <p class="art-card__desc">
@@ -533,13 +618,13 @@
           </div>
         </article>
 
-        <article class="art-card">
+        <article class="art-card" data-published="2026-06-05">
           <figure class="art-card__img">
-            <img src="../assets/img/artigos/DEV_&_Versos_13_2026.png" alt="Capa — WordPress 7.0: do b2/cafelog à plataforma de conteúdo, blocos e IA" loading="lazy">
+            <img src="../assets/img/artigos/DEV_&_Versos_13_2026.png" width="1672" height="941" alt="Capa — WordPress 7.0: do b2/cafelog à plataforma de conteúdo, blocos e IA" loading="lazy">
           </figure>
           <div class="art-card__body">
             <div class="art-card__meta">
-              <span class="art-card__meta-item">Dev &amp; Versos · 13/2026</span>
+              <span class="art-card__meta-item">Edição 13/2026</span>
             </div>
             <h3 class="art-card__title">🧱 WordPress 7.0: do b2/cafelog à plataforma de conteúdo, blocos e IA</h3>
             <p class="art-card__desc">
@@ -552,13 +637,13 @@
           </div>
         </article>
 
-        <article class="art-card">
+        <article class="art-card" data-published="2026-06-03">
           <figure class="art-card__img">
-            <img src="../assets/img/artigos/DEV_&_Versos_12_2026.png" alt="Capa — Do Mambo ao Joomla 6.1: história, arquitetura e futuro" loading="lazy">
+            <img src="../assets/img/artigos/DEV_&_Versos_12_2026.png" width="1672" height="941" alt="Capa — Do Mambo ao Joomla 6.1: história, arquitetura e futuro" loading="lazy">
           </figure>
           <div class="art-card__body">
             <div class="art-card__meta">
-              <span class="art-card__meta-item">Dev &amp; Versos · 12/2026</span>
+              <span class="art-card__meta-item">Edição 12/2026</span>
             </div>
             <h3 class="art-card__title">🧩 Do Mambo ao Joomla 6.1: história, arquitetura e futuro</h3>
             <p class="art-card__desc">
@@ -571,13 +656,13 @@
           </div>
         </article>
 
-        <article class="art-card">
+        <article class="art-card" data-published="2026-06-01">
           <figure class="art-card__img">
-            <img src="../assets/img/artigos/DEV_&_Versos_11_2026.png" alt="Capa — CMS: o que é, por que importa e 10 que todo dev precisa conhecer" loading="lazy">
+            <img src="../assets/img/artigos/DEV_&_Versos_11_2026.png" width="1672" height="941" alt="Capa — CMS: o que é, por que importa e 10 que todo dev precisa conhecer" loading="lazy">
           </figure>
           <div class="art-card__body">
             <div class="art-card__meta">
-              <span class="art-card__meta-item">Dev &amp; Versos · 11/2026</span>
+              <span class="art-card__meta-item">Edição 11/2026</span>
             </div>
             <h3 class="art-card__title">🧩 CMS — o que é, por que importa e 10 que todo dev precisa conhecer</h3>
             <p class="art-card__desc">
@@ -592,11 +677,11 @@
 
         <article class="art-card">
           <figure class="art-card__img">
-            <img src="../assets/img/artigos/DEV_&_Versos_10_2026.png" alt="Capa — O site abre rápido, mas responde devagar: o que o INP ensina ao dev" loading="lazy">
+            <img src="../assets/img/artigos/DEV_&_Versos_10_2026.png" width="1672" height="941" alt="Capa — O site abre rápido, mas responde devagar: o que o INP ensina ao dev" loading="lazy">
           </figure>
           <div class="art-card__body">
             <div class="art-card__meta">
-              <span class="art-card__meta-item">Dev &amp; Versos · 10/2026</span>
+              <span class="art-card__meta-item">Edição 10/2026</span>
             </div>
             <h3 class="art-card__title">⚡ O site abre rápido, mas responde devagar: o que o INP ensina ao dev</h3>
             <p class="art-card__desc">
@@ -607,13 +692,13 @@
           </div>
         </article>
 
-        <article class="art-card">
+        <article class="art-card" data-published="2026-05-19">
           <figure class="art-card__img">
-            <img src="../assets/img/artigos/DEV_&_Versos_9_2026.png" alt="Capa — IA no dia a dia do dev: somos analistas, não copistas" loading="lazy">
+            <img src="../assets/img/artigos/DEV_&_Versos_9_2026.png" width="1200" height="627" alt="Capa — IA no dia a dia do dev: somos analistas, não copistas" loading="lazy">
           </figure>
           <div class="art-card__body">
             <div class="art-card__meta">
-              <span class="art-card__meta-item">Dev &amp; Versos · 9/2026</span>
+              <span class="art-card__meta-item">Edição 9/2026</span>
             </div>
             <h3 class="art-card__title">🔥 IA no dia a dia do dev — somos analistas, não copistas</h3>
             <p class="art-card__desc">
@@ -626,13 +711,13 @@
           </div>
         </article>
 
-        <article class="art-card">
+        <article class="art-card" data-published="2026-05-11">
           <figure class="art-card__img">
-            <img src="../assets/img/artigos/DEV_&_Versos_8_2026.png" alt="Capa — HTML Visual — Cores, CSS, Links e o que o browser faz com eles" loading="lazy">
+            <img src="../assets/img/artigos/DEV_&_Versos_8_2026.png" width="1200" height="627" alt="Capa — HTML Visual — Cores, CSS, Links e o que o browser faz com eles" loading="lazy">
           </figure>
           <div class="art-card__body">
             <div class="art-card__meta">
-              <span class="art-card__meta-item">Dev &amp; Versos · 8/2026</span>
+              <span class="art-card__meta-item">Edição 8/2026</span>
             </div>
             <h3 class="art-card__title">🎨 HTML Visual — Cores, CSS, Links e Imagens que o Browser Renderiza com Alma</h3>
             <p class="art-card__desc">
@@ -645,13 +730,13 @@
           </div>
         </article>
 
-        <article class="art-card">
+        <article class="art-card" data-published="2026-05-04">
           <figure class="art-card__img">
-            <img src="../assets/img/artigos/DEV_&_Versos_7_2026.png" alt="Capa — HTML5 na prática — Parágrafos, Estilos e Citações" loading="lazy">
+            <img src="../assets/img/artigos/DEV_&_Versos_7_2026.png" width="1200" height="627" alt="Capa — HTML5 na prática — Parágrafos, Estilos e Citações" loading="lazy">
           </figure>
           <div class="art-card__body">
             <div class="art-card__meta">
-              <span class="art-card__meta-item">Dev &amp; Versos · 7/2026</span>
+              <span class="art-card__meta-item">Edição 7/2026</span>
             </div>
             <h3 class="art-card__title">🏗️ HTML5 na prática — Parágrafos, Estilos, Formatação, Citações e Comentários</h3>
             <p class="art-card__desc">
@@ -664,13 +749,13 @@
           </div>
         </article>
 
-        <article class="art-card">
+        <article class="art-card" data-published="2026-04-28">
           <figure class="art-card__img">
-            <img src="../assets/img/artigos/DEV_&_Versos_6_2026.png" alt="Capa — Plugin WhatsApp Joomla" loading="lazy">
+            <img src="../assets/img/artigos/DEV_&_Versos_6_2026.png" width="1200" height="627" alt="Capa — Plugin WhatsApp Joomla" loading="lazy">
           </figure>
           <div class="art-card__body">
             <div class="art-card__meta">
-              <span class="art-card__meta-item">Dev &amp; Versos · 6/2026</span>
+              <span class="art-card__meta-item">Edição 6/2026</span>
             </div>
             <h3 class="art-card__title">🚀 plg_system_btnwhatsapp v3.0.0 — Botão flutuante de WhatsApp no Joomla</h3>
             <p class="art-card__desc">
@@ -683,13 +768,13 @@
           </div>
         </article>
 
-        <article class="art-card">
+        <article class="art-card" data-published="2026-04-22">
           <figure class="art-card__img">
-            <img src="../assets/img/artigos/DEV_&_Versos_5_2026.png" alt="Capa — HTML5 na prática" loading="lazy">
+            <img src="../assets/img/artigos/DEV_&_Versos_5_2026.png" width="1200" height="627" alt="Capa — HTML5 na prática" loading="lazy">
           </figure>
           <div class="art-card__body">
             <div class="art-card__meta">
-              <span class="art-card__meta-item">Dev &amp; Versos · 5/2026</span>
+              <span class="art-card__meta-item">Edição 5/2026</span>
             </div>
             <h3 class="art-card__title">🏗️ HTML5 na prática — elementos, atributos e a estrutura que o browser realmente lê</h3>
             <p class="art-card__desc">
@@ -702,13 +787,13 @@
           </div>
         </article>
 
-        <article class="art-card">
+        <article class="art-card" data-published="2026-04-13">
           <figure class="art-card__img">
-            <img src="../assets/img/artigos/DEV_&_Versos_4_2026.png" alt="Capa — HTML semântico" loading="lazy">
+            <img src="../assets/img/artigos/DEV_&_Versos_4_2026.png" width="1200" height="627" alt="Capa — HTML semântico" loading="lazy">
           </figure>
           <div class="art-card__body">
             <div class="art-card__meta">
-              <span class="art-card__meta-item">Dev &amp; Versos · 4/2026</span>
+              <span class="art-card__meta-item">Edição 4/2026</span>
             </div>
             <h3 class="art-card__title">🧱 HTML semântico — da bagunça das divs à estrutura correta</h3>
             <p class="art-card__desc">
@@ -721,13 +806,13 @@
           </div>
         </article>
 
-        <article class="art-card">
+        <article class="art-card" data-published="2026-04-07">
           <figure class="art-card__img">
-            <img src="../assets/img/artigos/DEV_&_Versos_3_2026.png" alt="Capa — HTML não é linguagem de programação" loading="lazy">
+            <img src="../assets/img/artigos/DEV_&_Versos_3_2026.png" width="1200" height="627" alt="Capa — HTML não é linguagem de programação" loading="lazy">
           </figure>
           <div class="art-card__body">
             <div class="art-card__meta">
-              <span class="art-card__meta-item">Dev &amp; Versos · 3/2026</span>
+              <span class="art-card__meta-item">Edição 3/2026</span>
             </div>
             <h3 class="art-card__title">🌐 HTML não é linguagem de programação — e entender isso muda tudo</h3>
             <p class="art-card__desc">
@@ -740,13 +825,13 @@
           </div>
         </article>
 
-        <article class="art-card">
+        <article class="art-card" data-published="2026-04-02">
           <figure class="art-card__img">
-            <img src="../assets/img/artigos/DEV_&_Versos_2_2026.png" alt="Capa — Front-end não é só interface" loading="lazy">
+            <img src="../assets/img/artigos/DEV_&_Versos_2_2026.png" width="1200" height="627" alt="Capa — Front-end não é só interface" loading="lazy">
           </figure>
           <div class="art-card__body">
             <div class="art-card__meta">
-              <span class="art-card__meta-item">Dev &amp; Versos · 2/2026</span>
+              <span class="art-card__meta-item">Edição 2/2026</span>
             </div>
             <h3 class="art-card__title">🚀 Front-end não é só interface. É onde o código vira experiência</h3>
             <p class="art-card__desc">
@@ -759,13 +844,13 @@
           </div>
         </article>
 
-        <article class="art-card">
+        <article class="art-card" data-published="2026-03-29">
           <figure class="art-card__img">
-            <img src="../assets/img/artigos/DEV_&_Versos_1_2026.png" alt="Capa — O que ninguém te conta sobre virar full stack" loading="lazy">
+            <img src="../assets/img/artigos/DEV_&_Versos_1_2026.png" width="1200" height="627" alt="Capa — O que ninguém te conta sobre virar full stack" loading="lazy">
           </figure>
           <div class="art-card__body">
             <div class="art-card__meta">
-              <span class="art-card__meta-item">Dev &amp; Versos · 1/2026</span>
+              <span class="art-card__meta-item">Edição 1/2026</span>
             </div>
             <h3 class="art-card__title">🧠 O que ninguém te conta sobre virar um desenvolvedor full stack</h3>
             <p class="art-card__desc">
@@ -779,28 +864,36 @@
         </article>
 
       </div>
+      <nav class="article-pages" aria-label="Paginação dos artigos" hidden>
+        <button type="button" class="btn" data-page="first" aria-label="Primeira página" title="Primeira página">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6l-6 6 6 6M19 6l-6 6 6 6"/></svg>
+        </button>
+        <button type="button" class="btn" data-page="prev" aria-label="Página anterior" title="Página anterior">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <span aria-current="page"></span>
+        <button type="button" class="btn" data-page="next" aria-label="Próxima página" title="Próxima página">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+        <button type="button" class="btn" data-page="last" aria-label="Última página" title="Última página">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6l6 6-6 6M13 6l6 6-6 6"/></svg>
+        </button>
+      </nav>
     </div>
   </section>
 
-  <!-- SOBRE DEV & VERSOS -->
+  <!-- SOBRE DEV & Versos -->
   <section class="section section--white" id="sobre-devversos" aria-labelledby="sobre-h">
     <div class="wrap">
-      <div class="section__head">
-        <div><p class="section__eyebrow">Sobre</p><h2 id="sobre-h" class="section__title">Sobre a Dev & Versos</h2></div>
-      </div>
-      <div class="about-card">
-        <p>A <strong>Dev & Versos</strong> nasceu para reunir tecnologia, vivência profissional, pensamento crítico, reflexões, boas práticas, erros, acertos e temas que atravessam o cotidiano de quem trabalha com desenvolvimento.</p>
-        <p>Aqui entram conteúdos técnicos, humanos e autorais — tanto para quem quer aprender, quanto para quem quer se reconhecer nas experiências reais por trás do código.</p>
-        <div class="tags">
-          <span class="tag tag--red">Dev & Versos</span>
-          <span class="tag">Artigos</span>
-          <span class="tag">Tecnologia</span>
-          <span class="tag">Carreira</span>
-          <span class="tag">Aprendizados</span>
-          <span class="tag">Boas práticas</span>
-          <span class="tag">Reflexões</span>
-          <span class="tag">Comunidade</span>
-        </div>
+      <span class="page-hero__eyebrow">Editorial</span>
+      <h2 id="sobre-h" class="section__title">Por trás das edições</h2>
+      <p>Criei a newsletter para contar o que acontece por trás do código. Escrevo sobre como uma conversa muda os requisitos de um projeto, por que uma solução técnica funciona em um contexto e falha em outro e o que aprendo com essas escolhas.</p>
+      <p>Aqui entram conteúdos técnicos, humanos e autorais — tanto para quem quer aprender, quanto para quem quer se reconhecer nas experiências reais por trás do código.</p>
+      <div class="tags">
+        <span class="tag tag--red">DEV &amp; Versos</span>
+        <span class="tag">Artigos</span>
+        <span class="tag">Boas práticas</span>
+        <span class="tag">Comunidade</span>
       </div>
     </div>
   </section>

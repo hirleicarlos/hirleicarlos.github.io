@@ -13,7 +13,7 @@
 Este repositório contém:
 
 - 🌐 Site profissional estático — completamente redesenhado em 2026
-- ✍️ Arquivo público da newsletter Dev & Versos com 35 edições publicadas com capa
+- ✍️ Arquivo público da newsletter DEV & Versos com 39 edições publicadas com capa
 - 🧭 Home com 5 frentes de atuação em destaque: Sistema OCB, Bellumi, Engenharia Joomla, Educação & Docência e Docker Development Server
 - 🧩 Grade `Projetos & Ecossistemas` com 8 cards: Bellumi, DB Sync IDE, CRM Belventos, Agendari, Lanner Especialidades, Pousada Licor de Caju, Exame Rápido e ICAP
 - 📄 Currículo online (HTML) com sistema de geração de PDF automatizado
@@ -49,12 +49,13 @@ O projeto separa completamente:
 hirleicarlos-github-io/
 │
 ├── index.html                              ← Home
+├── CNAME                                   ← Domínio personalizado do GitHub Pages
 ├── gerar-cv.bat                            ← Atalho Windows para geração do currículo
 │
 ├── html/
 │   ├── projects.html                       ← Cases & Atuação
 │   ├── resume.html                         ← Currículo (fonte do PDF)
-│   ├── articles.html                       ← Artigos & Newsletter
+│   ├── articles.html                       ← Newsletter & Artigos
 │   ├── dev-versos-10-2026-inp.html         ← Página local de leitura do artigo sobre INP
 │   ├── sistemaocb.html                     ← Case: Sistema OCB
 │   ├── bellumi.html                        ← Case: Ecossistema Digital Bellumi
@@ -84,13 +85,14 @@ hirleicarlos-github-io/
 │   │   ├── subpage.css                     ← Compartilhado: sistemaocb, bellumi, cmsjoomla, ufg
 │   │   └── joomla-product.css              ← Páginas individuais de produtos Joomla
 │   ├── js/
+│   │   ├── articles.js                     ← Busca, anos e paginação do catálogo
 │   │   ├── nav.js                          ← Navbar responsiva
 │   │   ├── main.js
 │   │   └── masonry.js
 │   ├── img/
 │   │   ├── site/                           ← favicon.ico, favicon.svg, icon_hirlei.svg, logo_hirlei.svg
 │   │   ├── case/                           ← Imagens e capturas dos projetos (.webp/.png)
-│   │   ├── artigos/                        ← Capas Dev & Versos #1–#35 (.png)
+│   │   ├── artigos/                        ← Capas DEV & Versos #1–#39 (.png)
 │   │   ├── hirlei.jpg                      ← Foto do perfil
 │   │   └── social.png                      ← Imagem Open Graph (1200×630)
 │   └── file/
@@ -145,7 +147,7 @@ O ambiente local é fornecido pelo projeto `/home/hirleicarlos/docker-server`, e
 |----------|-----|-------------|
 | Apache | `https://hirleicarlos-github-io.1.localhost/` | HAProxy → Apache + PHP-FPM ativo 8.3/8.4/8.5 |
 | Nginx | `https://hirleicarlos-github-io.2.localhost/` | HAProxy → Nginx → PHP-FPM ativo 8.3/8.4/8.5 |
-| Produção | `https://hirleicarlos.github.io/` | GitHub Pages |
+| Produção | `https://hirleicarlos.com.br/` | GitHub Pages |
 
 O Nginx não passa pelo Apache. Os dois ambientes usam as portas padrão 80/443 do HAProxy, portanto não é necessário informar portas nas URLs. O Docker Development Server mantém PHP 8.3, 8.4 e 8.5 separados para execução conforme a necessidade de cada cliente ou projeto.
 
@@ -267,7 +269,7 @@ Todos os arquivos CSS importam `variaveis.css` como fonte única de tokens.
 | `section--alt` | Stack Tecnológica |
 | `section--white` | Ferramentas & Ambiente |
 | `section--alt` | Engenharia & Práticas |
-| `section--white` | Dev & Versos |
+| `section--white` | DEV & Versos |
 | Contato | Pronto para o próximo desafio |
 
 ### `html/projects.html` — Cases & Atuação
@@ -306,23 +308,36 @@ A página `projects.html` mantém a visão completa do portfólio. A seção `Ex
 | `section--alt` | Formação & Habilidades |
 | `section--white` | Cursos / Conhecimentos |
 
-### `html/articles.html` — Artigos
+### `html/articles.html` — Newsletter & Artigos
 
-| Seção | Título |
-|-------|--------|
-| `section--white` | Dev & Versos (newsletter) |
-| `section--alt` | 33 artigos publicados |
-| `section--white` | Sobre a Dev & Versos |
+O menu principal mantém o rótulo **Artigos**. As três identificações editoriais usam a classe `.page-hero__eyebrow`.
 
-### Newsletter Dev & Versos
+| Identificação | Título | Conteúdo |
+|---------------|--------|----------|
+| Conteúdo | Newsletter & Artigos | Apresentação da DEV & Versos, logotipo, tags e link para o LinkedIn |
+| Acervo | Artigos publicados | Busca, filtro por ano, contador, grade de artigos e paginação |
+| Editorial | Por trás das edições | Texto autoral e tags institucionais |
+
+A busca combina título e descrição com o ano selecionado e ignora acentos e diferenças entre maiúsculas e minúsculas. A grade exibe três colunas no desktop, duas no tablet e uma no celular.
+
+### Como adicionar edições em 2027 e nos anos seguintes
+
+1. Salve a capa em `assets/img/artigos/`, por exemplo `DEV_&_Versos_N_2027.png`.
+2. Em `html/articles.html`, copie um `article.art-card` para o início de `.articles-grid`. Informe a data real em `data-published="AAAA-MM-DD"` e a identificação oficial em `.art-card__meta-item` no formato `Edição N/2027`. Preserve a numeração histórica.
+3. Atualize a capa, o texto alternativo, o título, a descrição e o link. Informe as dimensões originais da capa em `width` e `height` e mantenha `loading="lazy"`. Deixe `art-card--featured` e o selo “Mais recente” somente na publicação mais nova. Mantenha a ordem decrescente no HTML para leitura sem JavaScript.
+4. Confira a busca, o novo ano e o contador. Atualize os destaques da home e a tabela abaixo.
+
+`assets/js/articles.js` lê os cards, seleciona automaticamente o ano mais recente com publicações e exibe 12 resultados por página. A paginação indica a página atual e o total entre os controles de primeira, anterior, próxima e última página. O botão **Limpar filtros** aparece quando há uma busca ou um ano que restringe o acervo. Ele limpa a busca e seleciona **Todos**. A ordenação usa data e edição. Para edições antigas sem data completa confirmada, usa o ano e o número da edição. Sem JavaScript, o arquivo inteiro permanece disponível.
+
+### Newsletter DEV & Versos
 
 A home apresenta a newsletter e as três edições mais recentes. A página `html/articles.html` mantém o arquivo completo em ordem decrescente.
 
 | Edição | Tema | Publicação |
 |--------|------|------------|
-| #35/2026 | O PHP morreu? Falhas, correções e desenvolvimento com IA | [LinkedIn](https://pt.linkedin.com/pulse/dev-versos-352026-o-php-morreu-falhas-corre%C3%A7%C3%B5es-e-com-hirlei-carlos-feipf) |
-| #34/2026 | Hardening: o mínimo que todo site precisa antes de ir ao ar | [LinkedIn](https://pt.linkedin.com/pulse/dev-versos-342026-hardening-o-m%C3%ADnimo-que-todo-site-de-hirlei-carlos-ryduf) |
-| #33/2026 | Antes do código: como transformar um pedido em requisito | [LinkedIn](https://pt.linkedin.com/pulse/dev-versos-332026-antes-do-c%C3%B3digo-como-transformar-um-hirlei-carlos-58sqf) |
+| #39/2026 | Laravel além do PHP: PHP, Rust e Go escrevendo a mesma API | 14/12/2026 — [LinkedIn](https://pt.linkedin.com/pulse/dev-versos-392026-laravel-al%C3%A9m-do-php-rust-e-go-mesma-hirlei-carlos-nqc6f) |
+| #38/2026 | O sistema que ninguém usa: quando a tecnologia certa resolve o problema errado | 07/12/2026 — [LinkedIn](https://pt.linkedin.com/pulse/dev-versos-382026-o-sistema-que-ningu%C3%A9m-usa-quando-pereira-de-ara%C3%BAjo-qb63f) |
+| #37/2026 | Júnior, pleno e sênior: o que realmente separa os níveis | 30/11/2026 — [LinkedIn](https://pt.linkedin.com/pulse/dev-versos-372026-j%C3%BAnior-pleno-e-s%C3%AAnior-o-que-separa-hirlei-carlos-qenuf) |
 
 As capas ficam em `assets/img/artigos/`, usando o padrão `DEV_&_Versos_N_2026.png`.
 
@@ -551,7 +566,7 @@ Todas as páginas têm meta tags completas para redes sociais:
 ## 🚀 Hospedagem
 
 ```
-https://hirleicarlos.github.io
+https://hirleicarlos.com.br
 ```
 
 Push para `main` → deploy automático via GitHub Pages.
@@ -616,12 +631,12 @@ Certificados, chaves, bancos e volumes pertencem ao projeto `docker-server` e n�
 
 ## 📬 Contato
 
-- 🌐 Site: [hirleicarlos.github.io](https://hirleicarlos.github.io)
+- 🌐 Site: [hirleicarlos.com.br](https://hirleicarlos.com.br)
 - 💼 LinkedIn: [linkedin.com/in/hirleicarlos](https://linkedin.com/in/hirleicarlos)
 - 🐙 GitHub: [github.com/hirleicarlos](https://github.com/hirleicarlos)
 - ✉️ E-mail: prof.hirleicarlos@gmail.com
 
 ---
 
-© 2026 — Hirlei Carlos<br>
+© Hirlei Carlos<br>
 Desenvolvedor Full Stack Sênior | PHP & Joomla | Sistemas Corporativos | Docker | Governo e Educação

@@ -1,15 +1,14 @@
 /* =====================================================
    ARTICLES.CSS
-   Estilos exclusivos de Artigos & Newsletter (articles.html).
+   Estilos exclusivos de Newsletter & Artigos (articles.html).
    Depende de: variaveis.css + global.css
    Hirlei Carlos · 2026
 ===================================================== */
 
 .page-hero {
     padding-top: calc(var(--nav-h) + 48px);
-    padding-bottom: 52px;
+    padding-bottom: 28px;
     background: var(--white);
-    border-bottom: 1px solid var(--border);
 }
 
 .page-hero__eyebrow {
@@ -39,83 +38,194 @@
     font-weight: var(--fw-black);
     letter-spacing: -1.5px;
     color: var(--dark);
-    margin-bottom: 12px;
 }
 
-.page-hero__sub {
-    font-family: var(--font-body);
+#newsletter {
+    padding-bottom: 44px;
+    background: var(--white);
+}
+
+.nl-card {
+    display: grid;
+    grid-template-columns: clamp(184px, 18vw, 232px) 1fr;
+    align-items: center;
+    gap: 28px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-xl);
+    background: linear-gradient(110deg, var(--red-bg), var(--white) 48%);
+    box-shadow: var(--sh-sm);
+}
+
+.nl-card__logo {
+    width: 100%;
+    aspect-ratio: 7 / 4;
+    object-fit: cover;
+    border-radius: var(--r-lg);
+}
+
+.nl-card p {
+    margin: 0 0 16px;
     font-size: var(--text-md);
-    color: var(--muted);
-    margin-bottom: 24px;
     line-height: 1.65;
-    max-width: 100%;
+    color: var(--text2);
 }
 
-.page-hero__actions {
-    display: flex;
-    gap: 10px;
+.nl-card .tags {
+    margin-bottom: 16px;
+}
+
+#sobre-devversos .tags {
+    margin-top: 20px;
+}
+
+.nl-card .btn {
+    box-shadow: var(--sh-sm);
+}
+
+/* ── Acervo ── */
+#newsletter, #artigos, #sobre-devversos,
+#artigos :is(input, select, button, a) {
+    scroll-margin-top: calc(var(--nav-h) + 12px);
+}
+
+#artigos, #sobre-devversos {
+    padding-block: 48px;
+}
+
+#sobre-devversos {
+    padding-bottom: 56px;
+}
+
+#artigos .section__head {
+    margin-bottom: 12px;
     flex-wrap: wrap;
 }
 
-/* ── Destaque newsletter ── */
-.nl-card {
-    display: grid;
-    grid-template-columns: 280px 1fr;
-    gap: 32px;
-    align-items: center;
-    background: var(--white);
-    border: 1.5px solid var(--red-border);
-    border-radius: var(--r-xl);
-    padding: 32px;
-    background: linear-gradient(135deg, var(--red-bg), var(--white) 60%);
-    box-shadow: var(--sh);
+.article-search {
+    position: relative;
+    width: clamp(240px, 26vw, 360px);
 }
 
-.nl-card__img {
-    border-radius: var(--r-lg);
-    overflow: hidden;
-}
-
-.nl-card__img img {
-    width: 100%;
-    height: 160px;
-    object-fit: cover;
-    display: block;
-    border-radius: var(--r-lg);
-}
-
-.nl-card__kicker {
-    font-family: var(--font-title);
-    font-size: var(--text-xs);
-    font-weight: var(--fw-bold);
-    letter-spacing: 2.5px;
-    text-transform: uppercase;
-    color: var(--red);
-    margin-bottom: 10px;
-}
-
-.nl-card__title {
-    font-family: var(--font-title);
-    font-size: var(--text-2xl);
-    font-weight: var(--fw-black);
-    letter-spacing: -0.5px;
-    color: var(--dark);
-    margin-bottom: 10px;
-}
-
-.nl-card__desc {
-    font-family: var(--font-body);
-    font-size: var(--text-md);
+.article-search svg {
+    position: absolute;
+    top: 13px;
+    left: 14px;
     color: var(--muted);
-    line-height: 1.7;
-    margin-bottom: 20px;
+    pointer-events: none;
 }
 
-.nl-card__tags {
-    margin-bottom: 20px;
+/* ── Busca e paginação ── */
+.article-filters:not([hidden]),
+.article-pages:not([hidden]) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
-/* ── Grid de artigos ── */
+.article-filters {
+    --filter-border: #81807c;
+}
+
+.article-filters input,
+.article-filters select {
+    min-width: 0;
+    height: 44px;
+    padding: 8px 12px;
+    border: 1.5px solid var(--filter-border);
+    border-radius: var(--r);
+    background: var(--white);
+    color: var(--dark);
+    font: inherit;
+}
+
+.article-filters input {
+    width: 100%;
+    padding-left: 42px;
+}
+
+.article-filters select {
+    margin-left: 6px;
+}
+
+.article-count {
+    margin: 0 0 22px;
+    color: var(--text2);
+    font-size: var(--text-base);
+    scroll-margin-top: 96px;
+}
+
+.article-pages {
+    justify-content: center;
+    margin-top: 32px;
+}
+
+#artigos .btn {
+    min-width: 44px;
+    height: 44px;
+    justify-content: center;
+    padding: 8px 12px;
+    box-shadow: none;
+    transform: none;
+    background: transparent;
+    border-color: transparent;
+    color: var(--text2);
+}
+
+#artigos .article-filters .btn {
+    border-color: var(--filter-border, var(--border2));
+}
+
+#artigos .btn:enabled:hover {
+    background: var(--white);
+    border-color: var(--filter-border, var(--border2));
+    color: var(--red);
+}
+
+#artigos .btn[hidden] {
+    display: none;
+}
+
+#artigos .article-pages .btn {
+    width: 44px;
+    padding: 0;
+}
+
+.article-pages svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.article-pages [aria-current] {
+    min-width: 6ch;
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--fw-bold);
+    color: var(--red);
+    text-align: center;
+}
+
+.article-pages .btn:disabled {
+    opacity: .55;
+    cursor: default;
+    transform: none;
+}
+
+#artigos :focus-visible {
+    outline: 3px solid var(--red);
+    outline-offset: 3px;
+}
+
+.articles-loading .art-card__img img,
+.art-card[hidden] {
+    display: none;
+}
+
 .articles-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -129,13 +239,13 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    transition: border-color .18s, box-shadow .18s, transform .18s;
+    box-shadow: var(--sh-sm);
+    transition: border-color .18s, box-shadow .18s;
 }
 
 .art-card:hover {
     border-color: var(--border3);
-    box-shadow: var(--sh-lg);
-    transform: translateY(-3px);
+    box-shadow: var(--sh);
 }
 
 .art-card--featured {
@@ -157,7 +267,7 @@
 }
 
 .art-card__body {
-    padding: 22px 24px 24px;
+    padding: clamp(18px, 2vw, 24px);
     display: flex;
     flex-direction: column;
     flex: 1;
@@ -174,9 +284,8 @@
     font-family: var(--font-title);
     font-size: var(--text-xs);
     font-weight: var(--fw-bold);
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--muted2);
+    letter-spacing: .4px;
+    color: var(--text2);
     background: var(--bg2);
     padding: 3px 9px;
     border-radius: 999px;
@@ -230,23 +339,11 @@
 }
 
 /* ── Sobre ── */
-.about-card {
-    background: var(--white);
-    border: 1.5px solid var(--border);
-    border-radius: var(--r-xl);
-    padding: 32px;
-}
-
-.about-card p {
-    font-family: var(--font-body);
+#sobre-devversos p {
+    margin-top: 16px;
     font-size: var(--text-md);
     color: var(--text2);
     line-height: 1.75;
-    margin-bottom: 14px;
-}
-
-.about-card p:last-of-type {
-    margin-bottom: 20px;
 }
 
 /* ── Página individual de artigo ── */
@@ -272,7 +369,7 @@
     font-size: var(--text-xs);
     font-weight: var(--fw-bold);
     letter-spacing: 2.6px;
-    text-transform: uppercase;
+    text-transform: none;
     color: var(--red);
     margin-bottom: 16px;
 }
@@ -397,14 +494,6 @@
 
 /* ── Responsivo ── */
 @media (max-width: 860px) {
-    .nl-card {
-        grid-template-columns: 1fr;
-    }
-
-    .nl-card__img img {
-        height: 180px;
-    }
-
     .article-hero__grid {
         grid-template-columns: 1fr;
     }
@@ -412,9 +501,60 @@
     .articles-grid {
         grid-template-columns: 1fr 1fr;
     }
+
+    #artigos .section__head {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .article-filters {
+        width: 100%;
+    }
+
+    .article-search {
+        flex: 1;
+    }
 }
 
 @media (max-width: 640px) {
+    .page-hero {
+        padding: calc(var(--nav-h) + 28px) 0 22px;
+    }
+
+    #newsletter {
+        padding-bottom: 28px;
+    }
+
+    #artigos, #sobre-devversos {
+        padding-block: 32px;
+    }
+
+    #sobre-devversos {
+        padding-bottom: 40px;
+    }
+
+    .nl-card {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 16px;
+    }
+
+    .nl-card__logo {
+        max-width: 180px;
+    }
+
+    .article-search {
+        flex: 1 0 100%;
+    }
+
+    .article-filters {
+        justify-content: space-between;
+    }
+
+    .article-pages:not([hidden]) {
+        gap: 3px;
+    }
+
     .articles-grid {
         grid-template-columns: 1fr;
     }
